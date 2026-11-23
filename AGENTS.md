@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Keep homepage-only presentation co-located with the index route; extract shared site elements when additional pages are introduced, so the first phase stays focused without blocking reuse.
