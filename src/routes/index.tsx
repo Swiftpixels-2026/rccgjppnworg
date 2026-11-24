@@ -1,4 +1,4 @@
-import { useState } from "react";
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -204,7 +204,7 @@ function HomePage() {
                 imageAlt="Friends and families connecting at church"
                 icon={<UsersRound aria-hidden="true" />}
                 number="01"
-                title="Families &amp; community"
+                title="Families & community"
                 note="Ministry details are being prepared."
               />
               <MinistryCard
@@ -212,7 +212,7 @@ function HomePage() {
                 imageAlt="People worshipping together"
                 icon={<Music2 aria-hidden="true" />}
                 number="02"
-                title="Worship &amp; praise"
+                title="Worship & praise"
                 note="Ministry details are being prepared."
               />
               <MinistryCard
@@ -318,7 +318,7 @@ function HomePage() {
 
 function SiteHeader() {
   return (
-    <header className="site-header">
+    <header className="site-header" id="top">
       <div className="page-width site-header__inner">
         <a className="brand-lockup" href="#top" aria-label="Jesus People Parish home">
           <img src={churchLogo.url} alt="The Redeemed Christian Church of God logo" />
@@ -371,7 +371,7 @@ function MinistryCard({
 }: {
   image: string;
   imageAlt: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   number: string;
   title: string;
   note: string;
