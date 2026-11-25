@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,32 +8,15 @@ import {
   Clock3,
   HandHeart,
   MapPin,
-  Menu,
   Music2,
   UsersRound,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import churchLogo from "@/assets/church-logo.png.asset.json";
+import { SiteFooter, SiteHeader } from "@/components/church-site";
 import communityCare from "@/assets/community-care.jpg";
 import churchFellowship from "@/assets/church-fellowship.jpg";
 import worshipGathering from "@/assets/worship-gathering.jpg";
-
-const navigation = [
-  { label: "Our church", href: "#about" },
-  { label: "Ministries", href: "#ministries" },
-  { label: "Events", href: "#events" },
-  { label: "Sermons", href: "#sermons" },
-];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,8 +34,10 @@ export const Route = createFileRoute("/")({
           "Discover faith, experience God's love and grow together in Christ at Jesus People Parish, North Wool, London.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://rccgjppnworg.lovable.app/" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://rccgjppnworg.lovable.app/" }],
   }),
   component: HomePage,
 });
@@ -81,13 +66,13 @@ function HomePage() {
             </p>
             <div className="hero-actions">
               <Button asChild className="site-button site-button--hero">
-                <a href="#visit">
+                <Link to="/visit">
                   Plan your visit <ArrowRight aria-hidden="true" />
-                </a>
+                </Link>
               </Button>
-              <a className="hero-text-link" href="#about">
+              <Link className="hero-text-link" to="/about">
                 Discover our church <ArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
           <a className="hero-scroll" href="#welcome" aria-label="Scroll to welcome">
@@ -107,9 +92,9 @@ function HomePage() {
               There is room for you here. We are a community discovering the hope of Christ,
               growing in faith, and learning to care for one another and our neighbours.
             </p>
-            <a className="inline-link" href="#about">
+            <Link className="inline-link" to="/about">
               Get to know us <ArrowUpRight aria-hidden="true" />
-            </a>
+            </Link>
             <div className="welcome-note">
               <span className="welcome-note__mark" aria-hidden="true">✳</span>
               <span>Faith that brings us together.<br />Love that reaches beyond us.</span>
@@ -148,9 +133,9 @@ function HomePage() {
                 <p><Clock3 aria-hidden="true" /><span><strong>Day &amp; time</strong><span>To be confirmed</span></span></p>
                 <p><MapPin aria-hidden="true" /><span><strong>Location</strong><span>North Wool, London<br />Full address to be confirmed</span></span></p>
               </div>
-              <a className="inline-link" href="#visit">
+              <Link className="inline-link" to="/visit">
                 Plan your visit <ArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -316,51 +301,6 @@ function HomePage() {
   );
 }
 
-function SiteHeader() {
-  return (
-    <header className="site-header" id="top">
-      <div className="page-width site-header__inner">
-        <a className="brand-lockup" href="#top" aria-label="Jesus People Parish home">
-          <img src={churchLogo.url} alt="The Redeemed Christian Church of God logo" />
-          <span className="brand-lockup__text">
-            <span>RCCG · NORTH WOOL, LONDON</span>
-            <strong>JESUS PEOPLE PARISH</strong>
-          </span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => <a className="nav-link" href={item.href} key={item.href}>{item.label}</a>)}
-          <a className="nav-give" href="#giving">Give</a>
-          <Button asChild className="site-button site-button--nav">
-            <a href="#visit">Plan your visit <ArrowRight aria-hidden="true" /></a>
-          </Button>
-        </nav>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button className="mobile-nav-trigger" variant="outline" size="icon" aria-label="Open navigation">
-              <Menu aria-hidden="true" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="site-drawer">
-            <SheetHeader className="site-drawer__header">
-              <SheetTitle>Jesus People Parish</SheetTitle>
-              <SheetDescription>RCCG · North Wool, London</SheetDescription>
-            </SheetHeader>
-            <nav className="drawer-nav" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <SheetClose asChild key={item.href}>
-                  <a href={item.href}>{item.label}<ArrowUpRight aria-hidden="true" /></a>
-                </SheetClose>
-              ))}
-              <SheetClose asChild><a href="#giving">Give<ArrowUpRight aria-hidden="true" /></a></SheetClose>
-              <SheetClose asChild><a href="#visit">Plan your visit<ArrowUpRight aria-hidden="true" /></a></SheetClose>
-            </nav>
-          </SheetContent>
-        </Sheet>
-      </div>
-    </header>
-  );
-}
-
 function MinistryCard({
   image,
   imageAlt,
@@ -391,39 +331,3 @@ function MinistryCard({
   );
 }
 
-function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="page-width footer-main">
-        <div className="footer-brand">
-          <a className="brand-lockup brand-lockup--footer" href="#top" aria-label="Jesus People Parish home">
-            <img src={churchLogo.url} alt="The Redeemed Christian Church of God logo" />
-            <span className="brand-lockup__text">
-              <span>RCCG · NORTH WOOL, LONDON</span>
-              <strong>JESUS PEOPLE PARISH</strong>
-            </span>
-          </a>
-          <p>A place to belong.<br />A family of faith.</p>
-        </div>
-        <div className="footer-column">
-          <span className="footer-heading">EXPLORE</span>
-          <a href="#about">Our church</a>
-          <a href="#ministries">Ministries</a>
-          <a href="#events">Events</a>
-          <a href="#sermons">Sermons</a>
-        </div>
-        <div className="footer-column">
-          <span className="footer-heading">COME VISIT</span>
-          <span>North Wool, London</span>
-          <span className="footer-muted">Full address and service times<br />to be confirmed</span>
-          <a href="#visit" className="footer-visit-link">Plan your visit <ArrowUpRight aria-hidden="true" /></a>
-        </div>
-      </div>
-      <div className="page-width footer-bottom">
-        <span>© {new Date().getFullYear()} RCCG Jesus People Parish</span>
-        <span>North Wool, London</span>
-        <span>Faith · Family · Community</span>
-      </div>
-    </footer>
-  );
-}

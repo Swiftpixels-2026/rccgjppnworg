@@ -31,3 +31,4 @@ use the editor.
 
 ## App structure
 - Keep homepage-only presentation co-located with the index route; extract shared site elements when additional pages are introduced, so the first phase stays focused without blocking reuse.
+- Keep shared church navigation, footer, and public page framing in `src/components/church-site.tsx`; keep page-specific content in its route file.
