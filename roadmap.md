@@ -6,4 +6,5 @@
 
 # Phase 3
 
-- [ ] Confirm focus: content management is the proposed default; no new app features until scope is chosen.
+- [ ] Add five sermon placeholders and five event entries, clearly marking unconfirmed details and provisional dates.
+- [ ] Test the requested counts, service names, and event date window; verify both pages on desktop and mobile.
