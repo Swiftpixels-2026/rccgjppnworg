@@ -6,5 +6,5 @@
 
 # Phase 3
 
-- [ ] Add five sermon placeholders and five event entries, clearly marking unconfirmed details and provisional dates.
-- [ ] Test the requested counts, service names, and event date window; verify both pages on desktop and mobile.
+- [x] Add five sermon placeholders and five event entries, clearly marking unconfirmed details and provisional dates.
+- [x] Test the requested counts, service names, and event date window; verify both pages on desktop and mobile.
