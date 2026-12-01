@@ -20,10 +20,13 @@ describe("church page placeholders", () => {
     expect(eventPlaceholders.map((event) => event.title)).toContain("End-of-Year Thanksgiving Service");
   });
 
-  it("keeps every event date between December 5, 2026 and January 1, 2027", () => {
-    for (const event of eventPlaceholders) {
-      expect(event.date >= "2026-12-05").toBe(true);
-      expect(event.date <= "2027-01-01").toBe(true);
-    }
+  it("uses the requested event names and dates", () => {
+    expect(eventPlaceholders.map(({ title, date }) => [title, date])).toEqual([
+      ["Love Day", "2026-12-05"],
+      ["African Day", "2026-12-12"],
+      ["Christmas Carol Service", "2026-12-20"],
+      ["End-of-Year Thanksgiving Service", "2026-12-31"],
+      ["Command the Year", "2027-01-01"],
+    ]);
   });
 });

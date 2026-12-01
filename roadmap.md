@@ -6,5 +6,10 @@
 
 # Phase 3
 
-- [x] Add five sermon placeholders and five event entries, clearly marking unconfirmed details and provisional dates.
-- [x] Test the requested counts, service names, and event date window; verify both pages on desktop and mobile.
+- [x] Add five sermon placeholders and five event entries, clearly marking unconfirmed event details.
+- [x] Test the requested entry counts, event names, and dates; verify both pages on desktop and mobile.
+
+## Phase 3 follow-up
+
+- [x] Update the five event titles and make each flyer open in an accessible enlarged view.
+- [ ] Add the church's short sermon video recordings after the user supplies them.
