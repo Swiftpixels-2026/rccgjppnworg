@@ -16,6 +16,7 @@ import churchLogo from "@/assets/church-logo.png.asset.json";
 
 const navigation = [
   { label: "Our church", to: "/about" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Ministries", to: "/ministries" },
   { label: "Events", to: "/events" },
   { label: "Sermons", to: "/sermons" },
@@ -95,6 +96,7 @@ export function SiteFooter() {
           <Link to="/about">Our church</Link>
           <Link to="/beliefs">Our beliefs</Link>
           <Link to="/ministries">Ministries</Link>
+          <Link to="/gallery">Gallery</Link>
           <Link to="/events">Events</Link>
           <Link to="/sermons">Sermons</Link>
         </div>

@@ -12,6 +12,7 @@ describe("App routing", () => {
     const paths = [
       "/",
       "/about",
+      "/gallery",
       "/beliefs",
       "/ministries",
       "/events",

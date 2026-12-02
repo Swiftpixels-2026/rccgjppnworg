@@ -1,9 +1,17 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, UserRound } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ChurchPage } from "@/components/church-site";
 import { churchPageHead } from "@/lib/church-page-head";
 import churchFellowship from "@/assets/church-fellowship.jpg";
+
+export const leadershipPhotoPlaceholders = [
+  { id: "leader-1", number: "01" },
+  { id: "leader-2", number: "02" },
+  { id: "leader-3", number: "03" },
+  { id: "leader-4", number: "04" },
+  { id: "leader-5", number: "05" },
+] as const;
 
 export const Route = createFileRoute("/about")({
   head: () => churchPageHead({
@@ -62,6 +70,24 @@ function AboutPage() {
         <p className="interior-note">
           Church history, mission, and leadership information will be added when confirmed by the church.
         </p>
+      </section>
+      <section className="interior-section" aria-labelledby="leadership-title">
+        <div className="interior-section__heading">
+          <p className="eyebrow eyebrow--green">OUR CHURCH</p>
+          <h2 id="leadership-title">Church leadership.</h2>
+          <p className="section-lead">Official leadership portraits will be added when the church provides its photographs.</p>
+        </div>
+        <div className="leadership-grid">
+          {leadershipPhotoPlaceholders.map((leader) => (
+            <article className="leadership-placeholder" key={leader.id} aria-label={`Leadership portrait ${leader.number} placeholder`}>
+              <div className="leadership-placeholder__image" aria-hidden="true">
+                <UserRound />
+              </div>
+              <span className="leadership-placeholder__number">PORTRAIT {leader.number}</span>
+              <p>Official photo to be added</p>
+            </article>
+          ))}
+        </div>
       </section>
     </ChurchPage>
   );

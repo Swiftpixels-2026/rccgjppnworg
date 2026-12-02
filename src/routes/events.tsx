@@ -1,24 +1,8 @@
-import { ArrowUpRight, CalendarDays, Globe, Heart, HeartHandshake, Music, Sunrise } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ChurchPage } from "@/components/church-site";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { EventFlyerCard, eventFlyers } from "@/components/event-flyer";
 import { churchPageHead } from "@/lib/church-page-head";
-
-export const eventPlaceholders = [
-  { id: "event-1", date: "2026-12-05", displayDate: "5 December 2026", title: "Love Day", theme: "love", icon: Heart },
-  { id: "event-2", date: "2026-12-12", displayDate: "12 December 2026", title: "African Day", theme: "african", icon: Globe },
-  { id: "event-3", date: "2026-12-20", displayDate: "20 December 2026", title: "Christmas Carol Service", theme: "carol", icon: Music },
-  { id: "event-4", date: "2026-12-31", displayDate: "31 December 2026", title: "End-of-Year Thanksgiving Service", theme: "thanksgiving", icon: HeartHandshake },
-  { id: "event-5", date: "2027-01-01", displayDate: "1 January 2027", title: "Command the Year", theme: "command", icon: Sunrise },
-] as const;
 
 export const Route = createFileRoute("/events")({
   head: () => churchPageHead({
@@ -43,49 +27,9 @@ function EventsPage() {
           <p className="section-lead">Open any flyer for a closer view. Times, venues, and programme details are to be confirmed.</p>
         </div>
         <div className="event-flyer-grid">
-          {eventPlaceholders.map((event) => (
-            <article className="event-flyer-item" key={event.id}>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="event-flyer-trigger"
-                    aria-label={`Open ${event.title} flyer`}
-                  >
-                    <EventPoster event={event} />
-                    <span className="event-flyer__prompt">View flyer <ArrowUpRight aria-hidden="true" /></span>
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="event-flyer-dialog">
-                  <DialogTitle className="sr-only">{event.title} flyer</DialogTitle>
-                  <DialogDescription className="sr-only">
-                    Event flyer for {event.title} on {event.displayDate}. Time, venue, and programme details are to be confirmed.
-                  </DialogDescription>
-                  <EventPoster event={event} />
-                  <p className="event-flyer-dialog__note">Time, venue, and programme details are to be confirmed.</p>
-                </DialogContent>
-              </Dialog>
-            </article>
-          ))}
+          {eventFlyers.map((event) => <EventFlyerCard event={event} key={event.id} />)}
         </div>
       </section>
     </ChurchPage>
-  );
-}
-
-function EventPoster({ event }: { event: (typeof eventPlaceholders)[number] }) {
-  const EventIcon = event.icon;
-
-  return (
-    <span className={`event-flyer__poster event-flyer__poster--${event.theme}`}>
-      <span className="event-flyer__brand">RCCG · JESUS PEOPLE PARISH</span>
-      <span className="event-flyer__mark"><EventIcon aria-hidden="true" /></span>
-      <span className="event-flyer__title">{event.title}</span>
-      <span className="event-flyer__date">
-        <CalendarDays aria-hidden="true" />
-        <time dateTime={event.date}>{event.displayDate}</time>
-      </span>
-      <span className="event-flyer__details">Time and venue to be confirmed</span>
-    </span>
   );
 }

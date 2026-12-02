@@ -13,3 +13,9 @@
 
 - [x] Update the five event titles and make each flyer open in an accessible enlarged view.
 - [ ] Add the church's short sermon video recordings after the user supplies them.
+
+## Gallery and leadership follow-up
+
+- [ ] Refine the five event flyers with distinct, polished designs while preserving confirmed names and dates.
+- [ ] Add a Gallery page with existing church photos and clickable event flyers.
+- [ ] Add five clearly marked leadership photo placeholders to Our Church; use authentic portraits when provided.

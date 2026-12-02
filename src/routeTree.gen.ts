@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BeliefsRouteImport } from './routes/beliefs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GiveRouteImport } from './routes/give'
 import { Route as MinistriesRouteImport } from './routes/ministries'
 import { Route as SermonsRouteImport } from './routes/sermons'
@@ -44,6 +45,11 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GiveRoute = GiveRouteImport.update({
   id: '/give',
   path: '/give',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/beliefs': typeof BeliefsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
   '/give': typeof GiveRoute
   '/ministries': typeof MinistriesRoute
   '/sermons': typeof SermonsRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/beliefs': typeof BeliefsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
   '/give': typeof GiveRoute
   '/ministries': typeof MinistriesRoute
   '/sermons': typeof SermonsRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/beliefs': typeof BeliefsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
   '/give': typeof GiveRoute
   '/ministries': typeof MinistriesRoute
   '/sermons': typeof SermonsRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/beliefs'
     | '/contact'
     | '/events'
+    | '/gallery'
     | '/give'
     | '/ministries'
     | '/sermons'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/beliefs'
     | '/contact'
     | '/events'
+    | '/gallery'
     | '/give'
     | '/ministries'
     | '/sermons'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/beliefs'
     | '/contact'
     | '/events'
+    | '/gallery'
     | '/give'
     | '/ministries'
     | '/sermons'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   BeliefsRoute: typeof BeliefsRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  GalleryRoute: typeof GalleryRoute
   GiveRoute: typeof GiveRoute
   MinistriesRoute: typeof MinistriesRoute
   SermonsRoute: typeof SermonsRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/give': {
       id: '/give'
       path: '/give'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeliefsRoute: BeliefsRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  GalleryRoute: GalleryRoute,
   GiveRoute: GiveRoute,
   MinistriesRoute: MinistriesRoute,
   SermonsRoute: SermonsRoute,
