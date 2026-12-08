@@ -2105,6 +2105,22 @@
   );
 }
 
+.event-flyer__poster--image {
+  padding: 0;
+  background: var(--card);
+}
+
+.event-flyer__poster--image::before {
+  display: none;
+}
+
+.event-flyer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .event-flyer__topline {
   display: flex;
   align-items: flex-start;

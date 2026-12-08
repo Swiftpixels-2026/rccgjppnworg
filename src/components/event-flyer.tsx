@@ -1,4 +1,10 @@
-import { ArrowUpRight, CalendarDays, Globe, Heart, HeartHandshake, Music, Sunrise } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+
+import africanDayFlyer from "@/assets/event-african-day.jpg";
+import christmasCarolFlyer from "@/assets/event-christmas-carol.jpg";
+import commandTheYearFlyer from "@/assets/event-command-the-year.jpg";
+import loveDayFlyer from "@/assets/event-love-day.jpg";
+import thanksgivingFlyer from "@/assets/event-thanksgiving.jpg";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -10,37 +16,27 @@ import {
 } from "@/components/ui/dialog";
 
 export const eventFlyers = [
-  { id: "event-1", date: "2026-12-05", displayDate: "5 December 2026", day: "05", month: "DECEMBER", year: "2026", title: "Love Day", theme: "love", icon: Heart },
-  { id: "event-2", date: "2026-12-12", displayDate: "12 December 2026", day: "12", month: "DECEMBER", year: "2026", title: "African Day", theme: "african", icon: Globe },
-  { id: "event-3", date: "2026-12-20", displayDate: "20 December 2026", day: "20", month: "DECEMBER", year: "2026", title: "Christmas Carol Service", theme: "carol", icon: Music },
-  { id: "event-4", date: "2026-12-31", displayDate: "31 December 2026", day: "31", month: "DECEMBER", year: "2026", title: "End-of-Year Thanksgiving Service", theme: "thanksgiving", icon: HeartHandshake },
-  { id: "event-5", date: "2027-01-01", displayDate: "1 January 2027", day: "01", month: "JANUARY", year: "2027", title: "Command the Year", theme: "command", icon: Sunrise },
+  { id: "event-1", date: "2026-12-05", displayDate: "5 December 2026", day: "05", month: "DECEMBER", year: "2026", title: "Love Day", theme: "love", image: loveDayFlyer },
+  { id: "event-2", date: "2026-12-12", displayDate: "12 December 2026", day: "12", month: "DECEMBER", year: "2026", title: "African Day", theme: "african", image: africanDayFlyer },
+  { id: "event-3", date: "2026-12-20", displayDate: "20 December 2026", day: "20", month: "DECEMBER", year: "2026", title: "Christmas Carol Service", theme: "carol", image: christmasCarolFlyer },
+  { id: "event-4", date: "2026-12-31", displayDate: "31 December 2026", day: "31", month: "DECEMBER", year: "2026", title: "End-of-Year Thanksgiving Service", theme: "thanksgiving", image: thanksgivingFlyer },
+  { id: "event-5", date: "2027-01-01", displayDate: "1 January 2027", day: "01", month: "JANUARY", year: "2027", title: "Command the Year", theme: "command", image: commandTheYearFlyer },
 ] as const;
 
 export type ChurchEvent = (typeof eventFlyers)[number];
 
 export function EventPoster({ event }: { event: ChurchEvent }) {
-  const EventIcon = event.icon;
-
   return (
-    <span className={`event-flyer__poster event-flyer__poster--${event.theme}`}>
-      <span className="event-flyer__topline">
-        <span className="event-flyer__brand">RCCG · JESUS PEOPLE PARISH</span>
-        <span className="event-flyer__edition">{event.year}</span>
-      </span>
-      <span className="event-flyer__center">
-        <span className="event-flyer__mark"><EventIcon aria-hidden="true" /></span>
-        <span className="event-flyer__kicker">EVENT FLYER</span>
-        <span className="event-flyer__title">{event.title}</span>
-      </span>
-      <span className="event-flyer__footer">
-        <time className="event-flyer__date" dateTime={event.date}>
-          <span className="event-flyer__day">{event.day}</span>
-          <span className="event-flyer__month">{event.month}</span>
-          <span className="event-flyer__year">{event.year}</span>
-        </time>
-        <span className="event-flyer__details">Time and venue to be confirmed</span>
-      </span>
+    <span className={`event-flyer__poster event-flyer__poster--image event-flyer__poster--${event.theme}`}>
+      <img
+        className="event-flyer__image"
+        src={event.image}
+        alt={`${event.title} flyer — ${event.displayDate}. Time and venue to be confirmed.`}
+        width={1120}
+        height={1400}
+        loading="lazy"
+        decoding="async"
+      />
     </span>
   );
 }
