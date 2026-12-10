@@ -1,14 +1,14 @@
-# Church Gallery and Leadership Photos
+# Sermons Page Reference Design
 
 ## Goal
-Make the church’s event flyers more polished, add an organized photo gallery, and prepare the Our Church page for leadership portraits without inventing identities.
+Restyle the Sermons page to follow the attached message-library reference while retaining only confirmed church content.
 
 ## Scope
-- Refine all five event flyers with distinctive, branded layouts while retaining their confirmed names and dates, unconfirmed venue/time notes, and accessible enlarged view.
-- Add a Gallery page linked from the shared site navigation, with the existing fellowship, worship, and community-care photos plus a separate set of the five event flyers. Let visitors open gallery items in an accessible enlarged view.
-- Add a five-person leadership portrait section to Our Church. Use clearly marked photo-pending placeholders until the church’s actual portraits are uploaded; do not generate or name leaders.
-- Add the Gallery page’s own title and description metadata, update navigation tests, and verify gallery/flyer interactions and mobile layout.
+- Keep the existing page title, five numbered sermon placeholders, and church navigation/footer.
+- Add an editorial banner using the existing worship photo, then a messages header, working search, and responsive sermon-card grid.
+- Make each card clearly show that its title, speaker, Scripture reference, and recording are still pending; do not imply videos are available.
+- Preserve the page’s metadata and brand tokens, and verify search plus desktop/mobile layout.
 
 ## Technical details
-- Keep the new Gallery page at `/gallery`, use shared navigation/footer and existing design tokens, and keep it frontend-only.
-- Reuse existing church photos; do not claim they document a specific event. No backend or fabricated leadership portraits.
+- Keep the change frontend-only and co-located with the Sermons route and shared stylesheet.
+- Do not invent sermon details, filters, dates, or recordings.
