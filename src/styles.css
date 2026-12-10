@@ -2470,6 +2470,215 @@
   line-height: 1.65;
 }
 
+.sermons-page__hero {
+  overflow: hidden;
+  background: var(--brand-purple);
+  color: var(--brand-purple-foreground);
+}
+
+.sermons-page__hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  width: min(100% - 3rem, 1240px);
+  min-height: 19rem;
+  margin-inline: auto;
+}
+
+.sermons-page__hero-copy {
+  align-self: center;
+  padding: 3rem 2.4rem 3rem 0;
+}
+
+.sermons-page__hero h1 {
+  max-width: 590px;
+  margin: 1.15rem 0 0.9rem;
+  color: var(--brand-purple-foreground);
+  font-size: 3.35rem;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.sermons-page__lead {
+  max-width: 560px;
+  margin: 0;
+  color: var(--brand-purple-foreground-muted);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.sermons-page__hero-photo {
+  position: relative;
+  min-height: 19rem;
+  overflow: hidden;
+}
+
+.sermons-page__hero-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sermons-library {
+  padding-block: 2.7rem 4.5rem;
+}
+
+.sermons-library__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.sermons-library__heading h2 {
+  margin: 0.55rem 0 0;
+  color: var(--brand-purple);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sermon-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.sermon-search:focus-within {
+  border-color: var(--ring);
+  outline: 2px solid color-mix(in oklab, var(--ring) 24%, transparent);
+  outline-offset: 1px;
+}
+
+.sermon-search__icon {
+  position: absolute;
+  left: 0.9rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.sermon-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 3rem 0 2.7rem;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.sermon-search input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.sermon-search__clear {
+  position: absolute;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted-foreground);
+}
+
+.sermon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem 1.1rem;
+}
+
+.sermon-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.sermon-card__poster {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  background: var(--secondary);
+  color: var(--brand-purple);
+}
+
+.sermon-card__poster-number {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.8rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sermon-card__poster-icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  stroke-width: 1.5;
+}
+
+.sermon-card__poster-label {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.32rem 0.48rem;
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--brand-purple);
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.sermon-card__body {
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.sermon-card__number {
+  color: var(--brand-green);
+  font-size: 0.63rem;
+  font-weight: 800;
+}
+
+.sermon-card__body h3 {
+  margin: 0.45rem 0 0.35rem;
+  color: var(--brand-purple);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.sermon-card__body p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.sermons-library__empty {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
 .interior-note {
   margin: 1.4rem 0 0;
   color: var(--muted-foreground);
@@ -2609,6 +2818,23 @@
     padding-block: 4.8rem;
   }
 
+  .sermons-page__hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .sermons-library__heading {
+    grid-template-columns: minmax(0, 0.85fr) minmax(250px, 1.15fr);
+    gap: 1.2rem;
+  }
+
+  .sermons-library__heading h2 {
+    font-size: 2.1rem;
+  }
+
+  .sermon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .interior-grid--three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2642,6 +2868,41 @@
 @media (max-width: 600px) {
   .interior-hero__content {
     padding-block: 4rem;
+  }
+
+  .sermons-page__hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .sermons-page__hero-copy {
+    padding: 2.8rem 1.5rem 2.3rem;
+  }
+
+  .sermons-page__hero h1 {
+    font-size: 2.45rem;
+  }
+
+  .sermons-page__hero-photo {
+    min-height: 12rem;
+  }
+
+  .sermons-library {
+    padding-block: 2.4rem 3.5rem;
+  }
+
+  .sermons-library__heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .sermons-library__heading h2 {
+    font-size: 1.9rem;
+  }
+
+  .sermon-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .interior-hero h1 {
