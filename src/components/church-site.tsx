@@ -122,18 +122,26 @@ export function ChurchPage({
   eyebrow,
   title,
   intro,
+  heroImage,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  heroImage?: { src: string; alt: string };
   children: ReactNode;
 }) {
   return (
     <div className="church-site">
       <SiteHeader />
       <main>
-        <section className="interior-hero" aria-labelledby="interior-page-title">
+        <section
+          className={heroImage ? "interior-hero interior-hero--image" : "interior-hero"}
+          aria-labelledby="interior-page-title"
+        >
+          {heroImage ? (
+            <img className="interior-hero__image" src={heroImage.src} alt={heroImage.alt} />
+          ) : null}
           <div className="page-width interior-hero__content">
             <p className="eyebrow eyebrow--light">{eyebrow}</p>
             <h1 id="interior-page-title">{title}</h1>
